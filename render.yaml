@@ -27,14 +27,16 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: PRIMARY_LLM
-        value: "openrouter"
+        value: "nvidia"
       - key: SECONDARY_LLM
-        value: "gemini"
+        value: "openrouter"
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: NVIDIA_MODEL
+        value: "nvidia/nemotron-3-ultra-550b"
       - key: OPENROUTER_API_KEY
         sync: false
       - key: OPENAI_API_KEY
-        sync: false
-      - key: GEMINI_API_KEY
         sync: false
       - key: OLLAMA_BASE_URL
         value: ""

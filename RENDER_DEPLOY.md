@@ -31,8 +31,8 @@ After deployment, go to each service → **Environment** and add:
 **football-gpt-api (required):**
 | Variable | Value | Source |
 |----------|-------|--------|
+| `NVIDIA_API_KEY` | `nvapi-...` | Your NVIDIA API key |
 | `OPENROUTER_API_KEY` | `sk-or-v1-...` | Your OpenRouter key |
-| `GEMINI_API_KEY` | `AIza...` | Your Google AI Studio key |
 | `OPENAI_API_KEY` | `sk-...` | Your OpenAI key (optional) |
 
 **football-gpt-frontend:**
@@ -53,12 +53,12 @@ After deployment, go to each service → **Environment** and add:
 └─────────────────┘     └─────────────────┘     └─────────────────┘
                                │
                                ▼
-                        ┌─────────────────┐
-                        │   LLM Providers │
-                        │  OpenRouter     │
-                        │  Google Gemini  │
-                        │  OpenAI         │
-                        └─────────────────┘
+                         ┌─────────────────┐
+                         │   LLM Providers │
+                         │  NVIDIA Nemotron 3 Ultra 550B │
+                         │  OpenRouter     │
+                         │  OpenAI         │
+                         └─────────────────┘
 ```
 
 ---
@@ -94,11 +94,12 @@ After deployment, go to each service → **Environment** and add:
 |----------|----------|---------|-------------|
 | `DATABASE_URL` | Yes | Auto | PostgreSQL connection string |
 | `SECRET_KEY` | Yes | Auto-generated | JWT signing key |
-| `PRIMARY_LLM` | No | `openrouter` | `openrouter`, `gemini`, `openai`, `ollama` |
-| `SECONDARY_LLM` | No | `gemini` | Fallback provider |
-| `OPENROUTER_API_KEY` | Yes* | - | For OpenRouter |
-| `GEMINI_API_KEY` | Yes* | - | For Google Gemini |
-| `OPENAI_API_KEY` | No | - | For OpenAI |
+| `PRIMARY_LLM` | No | `nvidia` | `nvidia`, `openrouter`, `openai`, `ollama` |
+| `SECONDARY_LLM` | No | `openrouter` | Fallback provider |
+| `NVIDIA_API_KEY` | Yes* | - | For NVIDIA Nemotron 3 Ultra |
+| `NVIDIA_MODEL` | No | `nvidia/nemotron-3-ultra-550b` | NVIDIA model name |
+| `OPENROUTER_API_KEY` | No | - | For OpenRouter (fallback) |
+| `OPENAI_API_KEY` | No | - | For OpenAI (optional) |
 | `OLLAMA_BASE_URL` | No | - | For local Ollama (not on Render) |
 | `CORS_ORIGINS` | No | `*` | Comma-separated origins |
 | `RATE_LIMIT_REQUESTS` | No | `20` | Requests per window |
