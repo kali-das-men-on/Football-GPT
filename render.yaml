@@ -13,7 +13,7 @@ services:
     name: football-gpt-api
     plan: free
     region: oregon
-    runtime: python3.11
+    pythonVersion: "3.11"
     buildCommand: |
       pip install --upgrade pip
       pip install --only-binary=:all: -r backend/requirements.txt
