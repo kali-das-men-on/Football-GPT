@@ -13,10 +13,10 @@ services:
     name: football-gpt-api
     plan: free
     region: oregon
-    runtime: python3
+    runtime: python3.11
     buildCommand: |
       pip install --upgrade pip
-      pip install -r backend/requirements.txt
+      pip install --only-binary=:all: -r backend/requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     workingDir: backend
     envVars:
